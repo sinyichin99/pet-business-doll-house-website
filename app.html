@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thimble House app</title>
+<meta name="claude:search" content="A mobile app for a pet hotel, groomer and pet café for dogs and cats in Valencia, Sungai Buloh. People look around a dollhouse, book stays and grooming by pet, choose visiting hours, read the timetable, see each item land in the cart, find the house on a street map and order on WhatsApp. Five tabs, soft pastel look. On a computer it sits in a phone frame.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cbdaf0">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+<aside><h1>Thimble House, in your pocket</h1><p>Book, visit and message us from one app. Tap around: everything in the phone works.</p></aside>
+<div class="phone">
+  <header class="top"><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 39 19H1z" fill="#df6d41"/><path d="M6 18h28v19H6z" fill="#fbeaa5"/><path d="M15 37v-9a5 5 0 0 1 10 0v9z" fill="#df6d41"/></svg>Thimble House</a><a class="round wa" id="wa" aria-label="Ask us on WhatsApp"></a></header>
+  <main id="view" tabindex="-1"></main>
+  <p id="toast" role="status" hidden></p>
+  <a id="strip" href="#cart" aria-live="polite" hidden></a>
+  <nav id="tabs" aria-label="App"></nav>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

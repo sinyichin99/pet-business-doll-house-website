@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thimble House pet hotel</title>
+<meta name="claude:search" content="A website for a pet hotel, groomer and pet café for dogs and cats in Valencia, Sungai Buloh, built around an interactive 3D dollhouse. Visitors look through six rooms, book visiting hours, read a timetable, pick services from a short price list, watch items appear in a side cart, see a street map and send the order on WhatsApp. Soft pastel look in cream, sky blue, sage and orange.">
+<meta name="description" content="Pet hotel, grooming and pet café for dogs and cats. Stays from RM 55 a night. Book on WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffde8f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 31 15H1z' fill='%237a2145'/%3E%3Cpath d='M5 14h22v16H5z' fill='%23ff9fb6'/%3E%3Cpath d='M12 30v-7a4 4 0 0 1 8 0v7z' fill='%23f0413e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#visit">Skip the dollhouse</a>
+<div id="stage" aria-hidden="true"><canvas id="view"></canvas></div>
+<p id="tag" hidden><b></b><span></span></p>
+
+<header id="bar">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 39 19H1z" fill="#df6d41"/><path d="M6 18h28v19H6z" fill="#fbeaa5"/><path d="M15 37v-9a5 5 0 0 1 10 0v9z" fill="#df6d41"/><circle cx="20" cy="13" r="3" fill="#ffde8f"/></svg>Thimble House</a>
+  <nav id="menu" aria-label="Main"><a href="#kitchen">Rooms</a><a href="#visit">Visits and café</a><a href="#timetable">Timetable</a><a href="#prices">Prices</a><a href="#places">Find us</a></nav>
+  <a class="round wa" data-wa="Hi Thimble House! I have a question about " aria-label="Ask us on WhatsApp"></a>
+  <button class="round" id="cart-open" type="button" aria-label="Open cart"><span data-icon="cart"></span><b id="cart-n" hidden></b></button>
+  <a class="btn small" href="#book">Book a stay</a>
+  <button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<nav id="quick" aria-label="Quick actions"><a class="btn small wa" data-wa="Hi Thimble House! I have a question about ">WhatsApp</a><a class="btn small" href="#book" id="quick-book">Book a stay</a><button class="btn small" type="button" id="quick-cart" hidden></button></nav>
+
+<nav id="map" aria-label="Rooms in the house"><svg viewBox="0 0 172 134">
+  <path d="M60 4 116 48H4z" fill="#df6d41"/><path d="M10 47h100v84H10z" fill="#fefae9"/>
+  <a href="#attic" aria-label="Attic"><path d="M60 14 94 43H26z"/></a><a href="#bath" aria-label="Bathroom"><path d="M15 52h42v35H15z"/></a><a href="#salon" aria-label="Salon"><path d="M63 52h42v35H63z"/></a><a href="#kitchen" aria-label="Kitchen"><path d="M15 92h42v35H15z"/></a><a href="#play" aria-label="Playroom"><path d="M63 92h42v35H63z"/></a>
+  <path d="M118 88h52v43h-52z" fill="#fefae9"/><path d="M114 78h58l-4 11h-50z" fill="#df6d41"/><a href="#cafe" aria-label="Pet café"><path d="M123 93h42v34h-42z"/></a>
+</svg></nav>
+
+<main>
+<div id="story">
+  <section class="step left" id="top"><div class="pin"><div class="hero">
+    <h1><span style="--i:0">A</span> <span style="--i:1">little</span> <span style="--i:2">house</span> <span style="--i:3">for</span> <span style="--i:4">pets</span> <span style="--i:5">while</span> <span style="--i:6">you’re</span> <span style="--i:7">away</span> </h1>
+    <p>A pet hotel, groomer and pet café for dogs and cats. Stays start at RM 55 a night, and you can visit every day.</p>
+    <p class="row"><a class="btn" href="#book">Book a stay</a><a class="btn plain" href="#open">Look inside</a></p>
+    <p class="now"><i></i><span id="now"></span></p>
+  </div></div></section>
+  <section class="step left" id="open"><div class="pin"><article class="sign open">
+    <h2>The whole front opens</h2><p>Come in and look around. Keep scrolling for a full day, from breakfast in the kitchen to lights out in the attic.</p><p class="cost">The pets don’t mind being picked up. Try it.</p>
+  </article></div></section>
+  <section class="step left" id="kitchen"><div class="pin"><article class="sign kitchen">
+    <p class="when"><svg class="clock" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="M30 7v4M30 49v4M7 30h4M49 30h4"/><path class="hr" d="M30 30V18" style="--to:240deg"/><path class="mi" d="M30 30V12"/></svg>8 am</p><h2>Breakfast in the kitchen</h2><p>We serve the food you pack, at the times you write down. No food packed? The pantry has chicken, fish and pumpkin.</p>
+    <ul><li>Medicine given with meals</li><li>Fresh water in all five rooms</li><li>Bowls washed between guests</li></ul><p class="cost">Included in every stay</p>
+    <p class="row"><a class="btn small" href="#prices">See all prices</a></p>
+  </article></div></section>
+  <section class="step right" id="play"><div class="pin"><article class="sign play">
+    <p class="when"><svg class="clock" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="M30 7v4M30 49v4M7 30h4M49 30h4"/><path class="hr" d="M30 30V18" style="--to:330deg"/><path class="mi" d="M30 30V12"/></svg>11 am</p><h2>Playroom until they flop</h2><p>Small groups, matched by size and nerve. Dogs get the ball, cats get the tall tree, and anyone shy gets the tent.</p>
+    <ul><li>Six pets at most</li><li>One person on the rug at all times</li><li>Garden walks at noon and five</li></ul><p class="cost">Included in every stay</p>
+    <p class="row"><a class="btn small" href="#timetable">See playgroup times</a></p>
+  </article></div></section>
+  <section class="step left" id="cafe"><div class="pin"><article class="sign cafe">
+    <p class="when"><svg class="clock" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="M30 7v4M30 49v4M7 30h4M49 30h4"/><path class="hr" d="M30 30V18" style="--to:30deg"/><path class="mi" d="M30 30V12"/></svg>1 pm</p><h2>Visitors at the pet café</h2><p>Come and see your own pet, or spend an hour with ours. The café sits next to the house, so nobody has to travel.</p>
+    <ul><li>Seeing your own pet is free, once a day</li><li>Café visit with a drink, RM 25</li><li>Treats for people and for pets</li></ul>
+    <p class="row"><a class="btn small" href="#visit">Book a visit</a></p>
+  </article></div></section>
+  <section class="step right" id="bath"><div class="pin"><article class="sign bath">
+    <p class="when"><svg class="clock" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="M30 7v4M30 49v4M7 30h4M49 30h4"/><path class="hr" d="M30 30V18" style="--to:60deg"/><path class="mi" d="M30 30V12"/></svg>2 pm</p><h2>Bubbles in the bathroom</h2><p>Warm water, mild soap and a duck to supervise. We dry with towels first, so nobody has to meet the dryer cold.</p>
+    <ul><li>Ears and paws checked</li><li>Unscented soap on request</li><li>Cats only if they agree</li></ul><p class="cost">From RM 45</p>
+    <p class="row"><a class="btn small" href="#prices">Add a bath</a></p>
+  </article></div></section>
+  <section class="step left" id="salon"><div class="pin"><article class="sign salon">
+    <p class="when"><svg class="clock" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="M30 7v4M30 49v4M7 30h4M49 30h4"/><path class="hr" d="M30 30V18" style="--to:120deg"/><path class="mi" d="M30 30V12"/></svg>4 pm</p><h2>A trim in the salon</h2><p>Brush, clip, nails and one bow, which comes off if they hate it. Tell us how short, or bring a photo.</p>
+    <ul><li>Nails and brushing for cats</li><li>Full clip for dogs</li><li>Breaks whenever they want one</li></ul><p class="cost">From RM 90</p>
+    <p class="row"><a class="btn small" href="#prices">Add a groom</a></p>
+  </article></div></section>
+  <section class="step right dusk" id="attic"><div class="pin"><article class="sign attic">
+    <p class="when"><svg class="clock" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><path d="M30 7v4M30 49v4M7 30h4M49 30h4"/><path class="hr" d="M30 30V18" style="--to:240deg"/><path class="mi" d="M30 30V12"/></svg>8 pm</p><h2>Lights out in the attic</h2><p>Real beds under the roof, a lamp left on low, and someone asleep one floor down. Bring their blanket from home.</p>
+    <ul><li>Night check at eleven and at three</li><li>Quiet corner for light sleepers</li><li>A photo sent before bed</li></ul><p class="cost">Included in every stay</p>
+    <p class="row"><a class="btn small" href="#book">Book a night</a></p>
+  </article></div></section>
+  <section class="step left" id="house"><div class="pin"><article class="sign house">
+    <h2>Your turn to play house</h2><p>Drag a pet into any room and see what it does there. Or tap a name to send it next door.</p>
+    <div id="cast"></div>
+    <p class="row"><button class="btn small" id="night" aria-pressed="false">Lights out</button><button class="btn small plain" id="tidy">Tidy up</button></p>
+    <p id="said" role="status">Everyone is in their usual room.</p>
+  </article></div></section>
+</div>
+
+<div id="rest">
+<section class="band" id="visit">
+  <div class="fence" aria-hidden="true"></div>
+  <div class="wrap"><div class="intro"><h2>Visiting hours and pet café</h2><p>Miss them already? Pick a time and come over. Bring your own pet to the café if they enjoy company.</p></div>
+  <div class="vis">
+    <div class="panel" id="visit-form">
+      <div class="pick" id="v-kind"></div>
+      <h3>Day</h3><div class="chips" id="v-day"></div>
+      <h3>Time</h3><div class="chips" id="v-slot"></div>
+      <div class="pair"><div><label for="v-people">People</label><div class="count" data-for="v-people"><button type="button" data-n="-1" aria-label="One person fewer">−</button><input id="v-people" type="number" min="1" max="8" value="2" inputmode="numeric"><button type="button" data-n="1" aria-label="One person more">+</button></div></div>
+      <p class="v-sum" id="v-sum" aria-live="polite"></p></div>
+      <button class="btn" type="button" id="v-add">Add visit to cart</button>
+    </div>
+    <div class="panel menu"><h3>On the café menu</h3><div id="menu-list"></div></div>
+  </div></div>
+</section>
+
+<section class="band" id="timetable"><div class="wrap"><div class="intro"><h2>Timetable</h2><p>Pick a day to see what is open. The line shows the time now.</p></div>
+  <div class="chips days" id="t-days"></div><div class="axis" aria-hidden="true"><span>7 am</span><span>noon</span><span>5 pm</span><span>9 pm</span></div><div id="t-rows"></div>
+  <p class="row"><a class="btn" href="#visit">Book a visit</a><a class="btn plain wa" data-wa="Hi Thimble House! Can I ask about your opening hours?">Ask on WhatsApp</a></p></div>
+</section>
+
+<section class="band" id="work"><div class="wrap"><div class="intro"><h2>Fresh from the salon</h2><p id="work-note"></p></div><div class="frames" id="work-list"></div><p class="row"><a class="btn" href="#prices">Add a groom</a><a class="btn plain wa" data-wa="Hi Thimble House! I would like to ask about grooming. My pet is a ">Ask about a style</a></p></div></section>
+
+<section class="band" id="prices"><div class="wrap pr"><div class="pr-l"><h2>Simple prices</h2><p>Who is it for?</p><div class="chips" id="p-pets"></div><p>Nothing is charged here. We confirm your dates on WhatsApp first.</p><p class="row"><a class="btn plain wa" data-wa="Hi Thimble House! Can you give me a quote? My pet is a ">Ask on WhatsApp</a></p></div>
+  <ul class="board" id="p-list"></ul></div>
+</section>
+
+<section class="band" id="book">
+  <div class="wrap two">
+    <form id="form">
+      <h2>Plan their stay</h2>
+      <label for="pname">Pet’s name</label><input id="pname" name="pname" autocomplete="off" maxlength="24" placeholder="Biscuit">
+      <fieldset><legend>Who’s coming?</legend><div class="pick" id="who"></div></fieldset>
+      <div class="pair"><div><label for="from">Arriving</label><input id="from" type="date"></div>
+      <div><label for="nights">Nights</label><div class="count" data-for="nights"><button type="button" data-n="-1" aria-label="One night fewer">−</button><input id="nights" type="number" min="1" max="30" value="3" inputmode="numeric"><button type="button" data-n="1" aria-label="One night more">+</button></div></div></div>
+      <fieldset><legend>Extras</legend><div class="pick" id="extras"></div></fieldset>
+      <button class="btn" type="submit">Add stay to cart</button>
+    </form>
+    <aside id="ticket" aria-live="polite"><div class="hole"></div><p class="for">A room for</p><h3 id="t-name"></h3><p id="t-when"></p><dl id="t-lines"></dl><p class="total"><span>Total</span><b id="t-total"></b></p>
+      <p class="hint">Pay when you drop off. Free to change up to two days before.</p></aside>
+  </div>
+</section>
+
+<section class="band" id="places"><div class="wrap"><div class="mapbox"><div id="map-art"></div>
+  <div class="map-card"><h2>Find us in Valencia</h2><p class="addr" id="addr"></p><p>Drop-off and pick-up every day, 7 am to 8 pm.</p><p class="row"><a class="btn small" id="go-map" target="_blank" rel="noopener">Get directions</a><a class="btn small plain wa" data-wa="Hi Thimble House! How do I get to you?">Message us</a></p></div>
+  <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a></div></div></section>
+
+<section class="band" id="questions">
+  <div class="wrap qs"><div><h2>Questions people ask at the door</h2><p>Not here? Send us a message. We reply from 8 am to 9 pm.</p><p class="row"><a class="btn wa" data-wa="Hi Thimble House! I have a question about ">Ask on WhatsApp</a></p></div><div>
+    <details open><summary>What should I pack?</summary><p>Their food in labelled portions, any medicine with a note, and one thing that smells of home. We have beds, bowls, leads and far too many toys.</p></details>
+    <details><summary>Which vaccinations do you need to see?</summary><p>Bring the record card from your vet. Dogs and cats need different ones, so we confirm the list with you when you book.</p></details>
+    <details><summary>My cat hates other animals. Is that all right?</summary><p>Yes. Cats can have the attic corner to themselves, with their own playroom hour while the dogs are out in the garden.</p></details>
+    <details><summary>What happens if my pet gets ill?</summary><p>We ring you first, then your own vet. If neither answers and it can’t wait, we go to the nearest emergency clinic and stay with them.</p></details>
+    <details><summary>Can I change or cancel?</summary><p>Any time up to two days before arrival, at no charge. After that we keep one night.</p></details>
+  </div></div>
+</section>
+</div>
+</main>
+
+<footer>
+  <svg id="peek" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="fence low" aria-hidden="true"></div>
+  <div class="foot"><p class="big">Good night, sleep tight</p>
+    <div class="cols"><p><b>Find us</b>3A, Jalan Elitis Ira Dedaun<br>Valencia, Sungai Buloh<br><a href="#places">See the map</a></p><p><b>Say hello</b><a data-wa="Hi Thimble House!">WhatsApp</a><br>hello@thimblehouse.example</p><p><b>Look again</b><a href="#house">Play house</a><br><a href="#work">Our work</a><br><a href="#prices">Prices</a></p></div>
+    <p class="fine">Thimble House is a sample business. Its name, prices and hours are placeholders.</p></div>
+</footer>
+<dialog id="cart" aria-labelledby="cart-h"><div class="cart-top"><h2 id="cart-h" tabindex="-1">Your cart</h2><button type="button" class="round" id="cart-close" aria-label="Close cart">×</button></div>
+  <div id="cart-list"></div>
+  <div id="cart-end"><p class="total"><span>Total</span><b id="cart-total"></b></p>
+  <a class="btn wa" id="cart-send">Send order on WhatsApp</a><button type="button" class="link" id="cart-copy">Copy the order instead</button><p class="fine">You only pay after we confirm your dates.</p></div>
+</dialog>
+<p id="toast" role="status" hidden></p>
+<script type="module" src="js/page.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
